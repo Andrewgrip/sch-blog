@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Νέα ανακοίνωση – Βοηθός</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,500;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=2026f">
+    <style>
+        .helper-steps { counter-reset: step; list-style: none; margin: 0 0 22px; padding: 0; }
+        .helper-steps li { position: relative; padding: 4px 0 4px 38px; margin-bottom: 6px; color: var(--ink-mid); }
+        .helper-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 2px;
+            width: 26px; height: 26px; background: var(--sea); color: #fff; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; }
+        .gen-output { width: 100%; min-height: 230px; font-family: 'Courier New', monospace; font-size: 0.86rem; line-height: 1.55;
+            padding: 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--cream); white-space: pre; overflow: auto; }
+        .copied-msg { color: var(--leaf); font-weight: 800; margin-left: 12px; }
+        .req { color: var(--coral); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-top">
+        <img src="images/school-logo.svg" alt="Λογότυπο σχολείου" class="header-logo">
+        <div class="header-text">
+            <h1>3ο Δημοτικό Σχολείο Ξυλοκάστρου</h1>
+            <p>Βοηθός δημιουργίας ανακοίνωσης</p>
+        </div>
+    </div>
+</header>
+
+<nav class="main-nav" aria-label="Κύριο μενού">
+    <div class="container">
+        <ul>
+            <li><a href="index.html">← Πίσω στην αρχική</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-body" style="grid-template-columns:1fr">
+        <main>
+            <div class="page-content">
+                <h1>Δημιουργία νέας ανακοίνωσης</h1>
+                <p style="margin-bottom:18px">Συμπλήρωσε τα παρακάτω. Δεν χρειάζεται να ξέρεις τίποτα τεχνικό — το κείμενο ετοιμάζεται μόνο του.</p>
+
+                <ol class="helper-steps">
+                    <li>Συμπλήρωσε τίτλο, ημερομηνία, κατηγορία και το κείμενο.</li>
+                    <li>Πάτησε <strong>«Δημιουργία»</strong>.</li>
+                    <li>Πάτησε <strong>«Αντιγραφή»</strong>.</li>
+                    <li>Άνοιξε το αρχείο <strong>ΑΝΑΚΟΙΝΩΣΕΙΣ.md</strong> και <strong>επικόλλησε στην ΚΟΡΥΦΗ</strong> (κάτω από τις γραμμές που ξεκινούν με #).</li>
+                </ol>
+
+                <div class="form-group">
+                    <label>Τίτλος <span class="req">*</span></label>
+                    <input type="text" id="f-title" placeholder="π.χ. Καλοκαιρινή γιορτή του σχολείου">
+                </div>
+                <div class="form-group">
+                    <label>Ημερομηνία <span class="req">*</span></label>
+                    <input type="date" id="f-date">
+                </div>
+                <div class="form-group">
+                    <label>Κατηγορία <span class="req">*</span></label>
+                    <select id="f-cat" style="width:100%;padding:10px 13px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:0.92rem;font-family:inherit;background:var(--cream)">
+                        <option>Ανακοινώσεις</option>
+                        <option>Εκδηλώσεις</option>
+                        <option>Δραστηριότητες</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Εικόνα (προαιρετικό)</label>
+                    <input type="text" id="f-img" placeholder="π.χ. images/giorti.jpg — άφησέ το κενό αν δεν έχεις">
+                </div>
+                <div class="form-group">
+                    <label>Κείμενο <span class="req">*</span></label>
+                    <textarea id="f-text" style="min-height:160px" placeholder="Γράψε κανονικά. Άφησε μια κενή γραμμή ανάμεσα στις παραγράφους."></textarea>
+                </div>
+
+                <button class="btn-submit" id="gen">Δημιουργία</button>
+                <span class="copied-msg" id="msg" style="display:none">✓ Αντιγράφηκε!</span>
+
+                <div id="out-wrap" style="display:none;margin-top:24px">
+                    <h2 style="font-family:'Alegreya',serif;color:var(--sea-deep);font-size:1.2rem;margin-bottom:10px">Έτοιμο — αντίγραψέ το:</h2>
+                    <textarea class="gen-output" id="out" readonly></textarea>
+                    <button class="btn-submit" id="copy" style="margin-top:12px">Αντιγραφή</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 3ο Δημοτικό Σχολείο Ξυλοκάστρου – Βαρδάβειο</p>
+    </div>
+</footer>
+
+<script>
+(function() {
+    const $ = function(id) { return document.getElementById(id); };
+    function build() {
+        const title = $('f-title').value.trim();
+        const date = $('f-date').value.trim(); // YYYY-MM-DD from date input
+        const cat = $('f-cat').value;
+        const img = $('f-img').value.trim();
+        const text = $('f-text').value.replace(/\r\n/g, '\n').trim();
+        if (!title || !date || !text) {
+            alert('Συμπλήρωσε τίτλο, ημερομηνία και κείμενο.');
+            return;
+        }
+        let block = '===\n';
+        block += 'τίτλος: ' + title + '\n';
+        block += 'ημερομηνία: ' + date + '\n';
+        block += 'κατηγορία: ' + cat + '\n';
+        if (img) block += 'εικόνα: ' + img + '\n';
+        block += '---\n' + text + '\n';
+        $('out').value = block;
+        $('out-wrap').style.display = 'block';
+        $('msg').style.display = 'none';
+        $('out-wrap').scrollIntoView({ behavior: 'smooth' });
+    }
+    function copy() {
+        const ta = $('out');
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        if (navigator.clipboard) { navigator.clipboard.writeText(ta.value).catch(function() {}); ok = true; }
+        if (ok) { $('msg').style.display = 'inline'; }
+    }
+    $('gen').addEventListener('click', build);
+    $('copy').addEventListener('click', copy);
+})();
+</script>
+</body>
+</html>
